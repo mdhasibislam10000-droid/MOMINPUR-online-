@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>মোমিনপুর অনলাইন বাজার</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #f2f2f2;
+}
+
+h1 {
+    color: green;
+    font-size: 36px;
+    margin-top: 30px;
+    font-weight: bold;
+}
+
+p {
+    font-size: 18px;
+}
+
+.button {
+    display: block;
+    width: 85%;
+    margin: 15px auto;
+    padding: 15px;
+    font-size: 18px;
+    color: white;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.whatsapp {
+    background: #25D366;
+}
+
+.facebook {
+    background: #1877F2;
+}
+
+.location {
+    background: orange;
+    border: none;
+}
+</style>
+
+<script>
+function sendLocation() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+            let lat = position.coords.latitude;
+            let lon = position.coords.longitude;
+
+            let message = "আমি অর্ডার করতে চাই। আমার লোকেশন: https://maps.google.com/?q=" + lat + "," + lon;
+
+            let url = "https://api.whatsapp.com/send?phone=8801793722302&text=" + encodeURIComponent(message);
+            window.open(url, '_blank');
+        });
+    } else {
+        alert("লোকেশন সাপোর্ট করে না");
+    }
+}
+</script>
+
+</head>
+
+<body>
+
+<h1>🛒 মোমিনপুর অনলাইন বাজার</h1>
+
+<p><b>অর্ডার করতে নিচে চাপ দিন</b></p>
+
+<!-- WhatsApp Button -->
+<a class="button whatsapp" 
+href="https://api.whatsapp.com/send?phone=8801793722302&text=আমি অর্ডার করতে চাই" 
+target="_blank">
+📲 WhatsApp এ অর্ডার করুন
+</a>
+
+<!-- Location Button -->
+<button class="button location" onclick="sendLocation()">
+📍 লোকেশন পাঠান
+</button>
+
+<!-- Facebook Button -->
+<a class="button facebook" 
+href="https://www.facebook.com/profile.php?id=61576642351272" 
+target="_blank">
+📘 ফেসবুক পেজে যান
+</a>
+
+</body>
+</html>
